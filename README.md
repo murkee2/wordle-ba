@@ -10,6 +10,16 @@ npm run dev      # local dev server
 npm run build    # production build
 ```
 
+## Daily community statistics
+
+Daily results are stored in Neon Postgres and exposed through the Vercel Function
+at `/api/daily-stats`. Set `DATABASE_URL` in the Vercel Production environment
+to the connection string for the database, then execute `database/schema.sql`
+against that database. The API stores only a random browser ID, the UTC puzzle
+date, and the number of attempts (0 means the player did not solve it); it does
+not store guesses or the answer. Clearing browser storage or switching devices
+creates a new anonymous player ID.
+
 ## The word list
 
 The game's word list lives directly in `src/data/words.js` — `allowedWords`
