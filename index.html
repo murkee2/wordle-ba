@@ -55,6 +55,12 @@
           <div><strong id="stat-streak">0</strong><span>Trenutni niz</span></div>
           <div><strong id="stat-best">0</strong><span>Najbolji niz</span></div>
         </div>
+        <section id="daily-distribution" class="daily-distribution" aria-labelledby="daily-distribution-title" hidden>
+          <h3 id="daily-distribution-title">Dnevna raspodjela</h3>
+          <p id="daily-distribution-status" role="status" aria-live="polite"></p>
+          <div id="daily-distribution-chart" class="daily-distribution-chart"></div>
+          <p id="daily-distribution-total" class="daily-distribution-total"></p>
+        </section>
         <div class="countdown-wrap"><span>Sljedeća riječ za</span><strong id="countdown">00:00:00</strong></div>
         <button id="share-button" class="share-button" type="button">PODIJELI REZULTAT</button>
         <button id="new-game-button" class="share-button secondary-button" type="button" hidden>IGRAJ PONOVO</button>
@@ -72,6 +78,7 @@
           <div><strong class="example-tile tile-absent">B</strong><span>Sivo: slovo se ne nalazi u riječi.</span></div>
         </div>
         <p>Napomena: dž, lj i nj su posebna slova bosanske abecede i zauzimaju samo jedno polje na tabli.</p>
+        <p>Za dnevnu analitiku se anonimno bilježi samo broj pokušaja ili neuspjeh — nikad riječi koje uneseš.</p>
       </section>
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>

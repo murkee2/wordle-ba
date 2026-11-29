@@ -435,6 +435,8 @@ body {
 .game-modal {
   position: relative;
   width: min(100%, 27rem);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
   padding: 2rem 1.25rem 1.5rem;
   border: 1px solid var(--game-border);
   border-radius: 1rem;
@@ -493,6 +495,65 @@ body {
 .stats-grid span {
   color: var(--game-text-muted);
   font-size: 0.65rem;
+}
+
+.daily-distribution {
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.daily-distribution h3 {
+  margin: 0 0 0.5rem;
+  color: var(--game-text);
+  font-size: 1rem;
+}
+
+.daily-distribution p {
+  margin: 0 0 0.5rem;
+  color: var(--game-text-muted);
+  font-size: 0.75rem;
+}
+
+.daily-distribution-chart {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.daily-distribution-row {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) 1.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.daily-distribution-label {
+  color: var(--game-text-soft);
+}
+
+.daily-distribution-track {
+  display: block;
+  height: 0.8rem;
+  overflow: hidden;
+  border-radius: 0.2rem;
+  background: var(--game-border);
+}
+
+.daily-distribution-bar {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  background: var(--game-green);
+}
+
+.daily-distribution-count {
+  color: var(--game-text);
+  text-align: right;
+}
+
+.daily-distribution-total {
+  margin-top: 0.6rem !important;
+  text-align: right;
 }
 
 .countdown-wrap {

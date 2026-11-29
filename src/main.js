@@ -3,6 +3,7 @@ import confetti from 'canvas-confetti'
 import { allowedWords, getDailyWord, getRandomWord } from './data/words.js'
 import { GAME_MODES, GAME_STATUS, evaluateGuess, loadGameState, saveGameState, clearGameState } from './logic/game.js'
 import { toGraphemes } from './logic/graphemes.js'
+import { submitDailyResult } from './logic/daily-analytics.js'
 import { inject } from '@vercel/analytics'
 
 // Initialize Vercel Web Analytics
@@ -266,7 +267,10 @@ function finishGame() {
     } else stats.streak = 0
     localStorage.setItem(STATS_KEY, JSON.stringify(stats))
   }
-  openResultModal()
+  openResultModal({ refreshDistribution: false })
+  if (gameMode === GAME_MODES.DAILY) {
+    refreshDailyDistribution(gameStatus === GAME_STATUS.WON ? guesses.length : 0)
+  }
   updateInlineCountdown()
   if (gameStatus === GAME_STATUS.WON) {
     vibrate([50, 50, 100])
@@ -279,7 +283,7 @@ function finishGame() {
   }
 }
 
-function openResultModal() {
+function openResultModal({ refreshDistribution = true } = {}) {
   const stats = readStats()
   document.querySelector('#modal-title').textContent = gameStatus === GAME_STATUS.WON ? 'BRAVO!' : 'KRAJ IGRE'
   document.querySelector('#modal-subtitle').textContent = gameMode === GAME_MODES.FREE
@@ -293,6 +297,7 @@ function openResultModal() {
   document.querySelector('#new-game-button').hidden = gameMode !== GAME_MODES.FREE
   document.querySelector('.countdown-wrap').hidden = gameMode !== GAME_MODES.DAILY
   document.querySelector('.stats-grid').hidden = gameMode === GAME_MODES.FREE
+  updateDailyDistributionVisibility(refreshDistribution)
   openModal('game-modal')
 }
 
@@ -308,7 +313,81 @@ function openStatsModal() {
   document.querySelector('#new-game-button').hidden = true
   document.querySelector('.countdown-wrap').hidden = true
   document.querySelector('.stats-grid').hidden = false
+  updateDailyDistributionVisibility()
   openModal('game-modal')
+}
+
+function updateDailyDistributionVisibility(refresh = true) {
+  const distribution = document.querySelector('#daily-distribution')
+  const isCompletedDailyGame = gameMode === GAME_MODES.DAILY && gameStatus !== GAME_STATUS.IN_PROGRESS
+  distribution.hidden = !isCompletedDailyGame
+  if (isCompletedDailyGame && refresh) {
+    refreshDailyDistribution(gameStatus === GAME_STATUS.WON ? guesses.length : 0)
+  }
+}
+
+async function refreshDailyDistribution(result) {
+  const status = document.querySelector('#daily-distribution-status')
+  const chart = document.querySelector('#daily-distribution-chart')
+  const total = document.querySelector('#daily-distribution-total')
+  status.textContent = 'Slanje rezultata…'
+  total.textContent = ''
+  chart.replaceChildren()
+
+  try {
+    const stats = await submitDailyResult(result)
+    renderDailyDistribution(stats)
+  } catch (error) {
+    console.error('Nije moguće učitati dnevnu analitiku', error)
+    status.textContent = 'Dnevna analitika trenutno nije dostupna.'
+  }
+}
+
+function renderDailyDistribution(stats) {
+  const status = document.querySelector('#daily-distribution-status')
+  const chart = document.querySelector('#daily-distribution-chart')
+  const total = document.querySelector('#daily-distribution-total')
+  const buckets = stats.distribution.map((count, index) => ({
+    label: `${index + 1} ${index === 0 ? 'pokušaj' : 'pokušaja'}`,
+    count,
+  }))
+  buckets.push({ label: 'Nije riješeno', count: stats.lost })
+  chart.replaceChildren()
+
+  if (stats.total === 0) {
+    status.textContent = 'Još nema završenih dnevnih partija.'
+    total.textContent = ''
+    return
+  }
+
+  buckets.forEach(({ label, count }) => {
+    const row = document.createElement('div')
+    row.className = 'daily-distribution-row'
+
+    const rowLabel = document.createElement('span')
+    rowLabel.className = 'daily-distribution-label'
+    rowLabel.textContent = label
+
+    const track = document.createElement('span')
+    track.className = 'daily-distribution-track'
+    track.setAttribute('role', 'img')
+    track.setAttribute('aria-label', `${label}: ${count} od ${stats.total}`)
+
+    const bar = document.createElement('span')
+    bar.className = 'daily-distribution-bar'
+    bar.style.width = `${(count / stats.total) * 100}%`
+    track.append(bar)
+
+    const rowCount = document.createElement('strong')
+    rowCount.className = 'daily-distribution-count'
+    rowCount.textContent = count
+
+    row.append(rowLabel, track, rowCount)
+    chart.append(row)
+  })
+
+  status.textContent = 'Rezultati svih završenih dnevnih partija'
+  total.textContent = `Ukupno igrača: ${stats.total}`
 }
 
 function openModal(id) {
