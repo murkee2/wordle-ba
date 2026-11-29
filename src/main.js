@@ -296,7 +296,7 @@ function openResultModal({ refreshDistribution = true } = {}) {
   document.querySelector('#share-button').hidden = gameMode !== GAME_MODES.DAILY
   document.querySelector('#new-game-button').hidden = gameMode !== GAME_MODES.FREE
   document.querySelector('.countdown-wrap').hidden = gameMode !== GAME_MODES.DAILY
-  document.querySelector('.stats-grid').hidden = gameMode === GAME_MODES.FREE
+  document.querySelector('.personal-stats').hidden = gameMode === GAME_MODES.FREE
   updateDailyDistributionVisibility(refreshDistribution)
   openModal('game-modal')
 }
@@ -312,7 +312,7 @@ function openStatsModal() {
   document.querySelector('#share-button').hidden = true
   document.querySelector('#new-game-button').hidden = true
   document.querySelector('.countdown-wrap').hidden = true
-  document.querySelector('.stats-grid').hidden = false
+  document.querySelector('.personal-stats').hidden = false
   updateDailyDistributionVisibility()
   openModal('game-modal')
 }
@@ -448,8 +448,7 @@ function handleKey(key) {
 
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme)
-  document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f8fafc' : '#101012')
-  themeToggle.textContent = theme === 'light' ? '☀️' : '🌙'
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f3f6f5' : '#111517')
   themeToggle.setAttribute('aria-label', theme === 'light' ? 'Prebaci na tamnu temu' : 'Prebaci na svijetlu temu')
 }
 
