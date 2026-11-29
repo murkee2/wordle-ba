@@ -3,9 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101012" />
+    <meta name="theme-color" content="#111517" />
     <meta name="description" content="WordleBA — Dnevna igra pogađanja bosanskih riječi od 5 slova. Testiraj svoje znanje svakog dana ili vježbaj u slobodnom modu." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
     <title>WordleBA — Bosanska riječ dana</title>
     <script>
       (function () {
@@ -27,9 +30,16 @@
           <button id="mode-free" class="mode-switch-option" type="button" role="tab" data-mode="free" aria-selected="false">Vježba</button>
         </div>
         <div class="header-actions">
-          <button id="theme-toggle" class="header-icon" type="button" aria-label="Promijeni temu">🌙</button>
-          <button id="stats-button" class="header-icon" type="button" aria-label="Statistika">▥</button>
-          <button id="help-button" class="header-icon" type="button" aria-label="Pomoć">?</button>
+          <button id="theme-toggle" class="header-icon" type="button" aria-label="Promijeni temu">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"></path></svg>
+          </button>
+          <button id="stats-button" class="header-icon" type="button" aria-label="Statistika">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5m0 14h16M8 16v-5m4 5V8m4 8v-7m4 7V4"></path></svg>
+          </button>
+          <button id="help-button" class="header-icon" type="button" aria-label="Pomoć">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.1 1.1-2 1.4-2 3m0 3h.01"></path></svg>
+          </button>
         </div>
       </header>
       <main class="game-main">
@@ -46,15 +56,18 @@
     <div id="game-modal" class="modal-backdrop" hidden>
       <section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <button id="close-modal" class="modal-close" type="button" aria-label="Zatvori">×</button>
-        <p class="modal-kicker">WordleBA</p>
+        <p class="modal-kicker">WORDLE BA</p>
         <h2 id="modal-title"></h2>
-        <p id="modal-subtitle"></p>
-        <div class="stats-grid">
-          <div><strong id="stat-played">0</strong><span>Odigrano</span></div>
-          <div><strong id="stat-win-rate">0%</strong><span>Pobjede %</span></div>
-          <div><strong id="stat-streak">0</strong><span>Trenutni niz</span></div>
-          <div><strong id="stat-best">0</strong><span>Najbolji niz</span></div>
-        </div>
+        <p id="modal-subtitle" class="modal-subtitle"></p>
+        <section class="personal-stats" aria-label="Lična statistika">
+          <h3 class="stats-section-title">Tvoja statistika</h3>
+          <div class="stats-grid">
+            <div class="stat-card"><strong id="stat-played">0</strong><span>Odigrano</span></div>
+            <div class="stat-card"><strong id="stat-win-rate">0%</strong><span>Pobjede</span></div>
+            <div class="stat-card"><strong id="stat-streak">0</strong><span>Trenutni niz</span></div>
+            <div class="stat-card"><strong id="stat-best">0</strong><span>Najbolji niz</span></div>
+          </div>
+        </section>
         <section id="daily-distribution" class="daily-distribution" aria-labelledby="daily-distribution-title" hidden>
           <h3 id="daily-distribution-title">Dnevna raspodjela</h3>
           <p id="daily-distribution-status" role="status" aria-live="polite"></p>
@@ -69,7 +82,7 @@
     <div id="help-modal" class="modal-backdrop" hidden>
       <section class="game-modal help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
         <button class="modal-close" type="button" data-close-modal="help-modal" aria-label="Zatvori">×</button>
-        <p class="modal-kicker">WordleBA</p>
+        <p class="modal-kicker">WORDLE BA</p>
         <h2 id="help-title">Kako igrati</h2>
         <p>Pogodi riječ od 5 slova u najviše 6 pokušaja.</p>
         <div class="help-examples">
