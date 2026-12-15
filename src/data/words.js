@@ -10876,9 +10876,12 @@ export const answerWords = [
 
 export function getDailyWord(date = new Date()) {
   const dateKey = typeof date === 'string' ? date.slice(0, 10) : date.toISOString().slice(0, 10)
-  let hash = 0
-  for (const character of dateKey) hash = (hash * 31 + character.charCodeAt(0)) >>> 0
-  return answerWords[hash % answerWords.length]
+  let hash = 0x811c9dc5
+  for (const character of dateKey) {
+    hash ^= character.charCodeAt(0)
+    hash = Math.imul(hash, 0x01000193)
+  }
+  return answerWords[(hash >>> 0) % answerWords.length]
 }
 
 export function getRandomWord() {
